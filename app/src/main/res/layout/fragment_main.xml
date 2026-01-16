@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#121212"
+        android:padding="20dp"
+        tools:context=".presenter.MainFragment">
+
+        <TextView
+            android:id="@+id/titleTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Yandex Lamp"
+            android:textSize="28sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="20dp" />
+
+        <TextView
+            android:id="@+id/powerLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Состояние лампы"
+            android:textSize="16sp"
+            android:textColor="#CCCCCC"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@id/titleTextView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="40dp" />
+
+        <LinearLayout
+            android:id="@+id/powerContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@id/powerLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp">
+
+            <Button
+                android:id="@+id/turnOnButton"
+                android:layout_width="120dp"
+                android:layout_height="55dp"
+                android:text="ON"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#4CAF50"
+                android:elevation="6dp"
+                android:layout_marginEnd="16dp" />
+
+            <Button
+                android:id="@+id/turnOffButton"
+                android:layout_width="120dp"
+                android:layout_height="55dp"
+                android:text="OFF"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#F44336"
+                android:elevation="6dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lampStatusTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Лампа выключена"
+            android:textSize="14sp"
+            android:textColor="#888888"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@id/powerContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:id="@+id/brightnessLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Управление яркостью"
+            android:textSize="16sp"
+            android:textColor="#CCCCCC"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@id/lampStatusTextView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="40dp" />
+
+        <LinearLayout
+            android:id="@+id/brightnessContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            app:layout_constraintTop_toBottomOf="@id/brightnessLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp">
+
+            <EditText
+                android:id="@+id/brightnessEditText"
+                android:layout_width="80dp"
+                android:layout_height="50dp"
+                android:hint="50"
+                android:text="50"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#888888"
+                android:inputType="number"
+                android:maxLines="1"
+                android:background="@drawable/edittext_background"
+                android:paddingStart="12dp"
+                android:textSize="16sp"
+                android:layout_marginEnd="12dp" />
+
+            <Button
+                android:id="@+id/brightnessApplyButton"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:text="Применить"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2196F3"
+                android:elevation="4dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/colorLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Выбор цвета"
+            android:textSize="16sp"
+            android:textColor="#CCCCCC"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@id/brightnessContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="40dp" />
+
+        <LinearLayout
+            android:id="@+id/colorContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            app:layout_constraintTop_toBottomOf="@id/colorLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp">
+
+            <Spinner
+                android:id="@+id/colorSpinner"
+                android:layout_width="140dp"
+                android:layout_height="50dp"
+                android:background="@drawable/spinner_background"
+                android:spinnerMode="dropdown"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="12dp" />
+
+            <Button
+                android:id="@+id/colorApplyButton"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:text="Применить"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#9C27B0"
+                android:elevation="4dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/statusTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Готово к работе"
+            android:textSize="14sp"
+            android:textColor="#888888"
+            android:gravity="center"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="20dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
